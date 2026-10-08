@@ -35,7 +35,7 @@ Copy-Item .env.example .env
 streamlit run app.py
 ```
 
-Open the local application at [AI Analyst](http://localhost:8504/) after Streamlit starts. This link works only on the machine running the app; it is not a public deployment. API keys are optional for the initial scaffold and must only be provided through `.env` or Streamlit secrets.
+Deploy the app on [Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=ROHITMANNA-1%2FAI-Powered-Business-Intelligence-Platform&branch=main&mainModule=app.py). Sign in, select `main` and `app.py`, then click **Deploy**. Streamlit will provide the public app URL when deployment completes. API keys are optional and should only be provided through Streamlit secrets.
 
 ## Implemented modules
 
