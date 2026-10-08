@@ -35,3 +35,17 @@ def test_monthly_sql_executes_in_local_fallback(retail_data):
     response = answer_question("How did monthly revenue change?", cleaned)
     assert len(response["result"]) == 3
     assert "SUBSTR" in response["sql"]
+
+
+def test_invalid_llm_sql_falls_back_to_local_generator(retail_data, monkeypatch):
+    from src.data_cleaning import clean_dataframe
+    import src.ai_analyst as ai_analyst
+
+    cleaned, _ = clean_dataframe(retail_data)
+    monkeypatch.setattr(ai_analyst, "llm_is_configured", lambda: True)
+    monkeypatch.setattr(ai_analyst, "generate_sql_with_llm", lambda *_: "DELETE FROM analysis_data")
+
+    response = answer_question("What was the total revenue?", cleaned)
+
+    assert response["llm_used"] is False
+    assert response["result"].iloc[0]["total_revenue"] == 59.0

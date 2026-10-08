@@ -17,15 +17,23 @@ def answer_question(question: str, dataframe: pd.DataFrame) -> dict[str, object]
     if llm_is_configured():
         try:
             query = generate_sql_with_llm(question, list(dataframe.columns))
+            valid, validated = validate_read_only_sql(query)
+            if not valid:
+                raise ValueError(validated)
+            result = _execute_in_memory(validated, dataframe)
             llm_used = True
         except Exception:
-            query = generate_sql(question, list(dataframe.columns))
+            validated = generate_sql(question, list(dataframe.columns))
+            valid, validated = validate_read_only_sql(validated)
+            if not valid:
+                raise ValueError(validated)
+            result = _execute_in_memory(validated, dataframe)
     else:
         query = generate_sql(question, list(dataframe.columns))
-    valid, validated = validate_read_only_sql(query)
-    if not valid:
-        raise ValueError(validated)
-    result = _execute_in_memory(validated, dataframe)
+        valid, validated = validate_read_only_sql(query)
+        if not valid:
+            raise ValueError(validated)
+        result = _execute_in_memory(validated, dataframe)
     explanation = explain_result(question, result)
     return {"question": question, "sql": validated, "result": result, "answer": explanation, "explanation": explanation, "llm_used": llm_used, "schema": schema}
 
