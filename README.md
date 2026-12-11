@@ -1,5 +1,7 @@
 # AI Analyst
 
+**Live App:** [Open AI Analyst on Streamlit Community Cloud](https://rohitmanna-1-ai-powered-business-intelligence-platfo-app-37hjzc.streamlit.app/)
+
 AI Analyst is a dataset-adaptive business intelligence application for profiling uploaded documents and tabular data, descriptive analytics, SQL exploration, and evidence-backed reporting. It evaluates each dataset's row and column counts, field types, missing values, numeric measures, categorical dimensions, and date-like values instead of requiring a fixed sample dataset or schema.
 
 ## Current status
@@ -40,7 +42,7 @@ Copy-Item .env.example .env
 streamlit run app.py
 ```
 
-Deploy the app on [Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=ROHITMANNA-1%2FAI-Powered-Business-Intelligence-Platform&branch=main&mainModule=app.py). Sign in, select `main` and `app.py`, then click **Deploy**. Streamlit will provide the public app URL when deployment completes. API keys are optional and should only be provided through Streamlit secrets.
+Live deployment: [AI Analyst Public App](https://rohitmanna-1-ai-powered-business-intelligence-platfo-app-37hjzc.streamlit.app/). To deploy your own instance, use [Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=ROHITMANNA-1%2FAI-Powered-Business-Intelligence-Platform&branch=main&mainModule=app.py), select `main` and `app.py`, and click **Deploy**. API keys are optional and should only be provided through Streamlit secrets.
 
 ## Implemented modules
 
