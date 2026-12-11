@@ -9,7 +9,7 @@ import pandas as pd
 ALIASES: dict[str, tuple[str, ...]] = {
     "invoice_no": ("invoice_no", "invoice", "order_id", "order_number", "order_no", "transaction_id", "transaction_number"),
     "quantity": ("quantity", "qty", "units", "unit_count", "items_sold"),
-    "unit_price": ("unit_price", "price", "unit_cost", "selling_price", "item_price"),
+    "unit_price": ("unit_price", "price", "selling_price", "item_price"),
     "revenue": ("revenue", "sales", "sales_amount", "total_sales", "total_revenue", "amount", "net_sales"),
     "profit": ("profit", "profit_amount", "net_profit", "gross_profit"),
     "customer_id": ("customer_id", "customer", "customer_number", "client", "client_id", "buyer_id"),

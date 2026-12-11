@@ -1,12 +1,12 @@
 # AI Analyst
 
-AI Analyst is an industry-oriented business intelligence application for descriptive analytics, diagnostic analysis, SQL exploration, and evidence-backed business reporting. It is not a predictive machine learning project.
+AI Analyst is a dataset-adaptive business intelligence application for profiling uploaded documents and tabular data, descriptive analytics, SQL exploration, and evidence-backed reporting. It evaluates each dataset's row and column counts, field types, missing values, numeric measures, categorical dimensions, and date-like values instead of requiring a fixed sample dataset or schema.
 
 ## Current status
 
-The Streamlit entry point and project contract are in place. The selected starter dataset is the [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source contains 541,909 UK online-retail transactions from 2010-12-01 through 2011-12-09.
+An optional demo dataset is the [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is not loaded by default; upload your own CSV or Excel files for analysis.
 
-The source fields are invoice number, stock code, product description, quantity, invoice date, unit price, customer ID, and country. Revenue is derived as `Quantity * UnitPrice`. The source does not contain profit, product category, shipping mode, shipping cost, or delivery date; the application must report those metrics as unavailable rather than infer them.
+The optional demo contains invoice number, stock code, product description, quantity, invoice date, unit price, customer ID, and country. Revenue is derived as `Quantity * UnitPrice`. That source does not contain profit, product category, shipping mode, shipping cost, or delivery date; the application reports those metrics as unavailable rather than inferring them.
 
 ## Planned architecture
 
@@ -21,7 +21,12 @@ Streamlit UI
 
 The application includes upload and cleaning controls, profiling, KPI cards, interactive EDA, conservative natural-language SQL analysis, evidence-backed insights, Markdown/PDF reports, MySQL/SQLite helpers, tests, and a separate Power BI guide. An OpenAI API key enables optional SQL generation; without one, the deterministic analyst remains fully usable offline.
 
-Uploaded files do not need the starter dataset's exact headings. The schema detector maps common alternatives such as `Sales Amount` to revenue, `Order Number` to order ID, `Qty` to quantity, `Transaction Date` to date, and `Client` to customer ID. Other headings remain available as dynamic dimensions for grouping and natural-language questions. Unsupported fields are reported as unavailable instead of guessed.
+Upload one or more documents at once across any supported format:
+- **Tabular & spreadsheets:** CSV, TSV, Excel (`.xlsx`, `.xlsm`, `.xls` with multi-sheet support), Parquet
+- **Structured & web:** JSON, JSONL/NDJSON, XML, HTML
+- **Documents & text:** PDF, Word (`.docx`), TXT, Markdown (`.md`), Log (`.log`), RST, RTF
+
+Multiple files (even mixed formats) are combined row-wise for shared analysis, with a `source_file` column recording each row's origin. Each upload is profiled from its own shape and field values. Numeric fields, categories, identifiers, text, and date-like values are inferred so exploration and summary insights can adapt to varying row counts, column names, and schemas. Common business headings are additionally mapped to known measures such as revenue, orders, and customers; unsupported metrics are not guessed.
 
 The UCI workbook is downloaded locally under `data/raw/` and excluded from Git. Generate the reproducible processed file with `python scripts/prepare_dataset.py`. Optional MySQL setup and loading commands are in [docs/mysql_setup.md](docs/mysql_setup.md). The Power BI guide provides the complete model and DAX; creating and publishing a `.pbix` file still requires Power BI Desktop.
 
@@ -39,7 +44,7 @@ Deploy the app on [Streamlit Community Cloud](https://share.streamlit.io/deploy?
 
 ## Implemented modules
 
-- `src/data_loader.py`, `src/data_cleaning.py`, and `src/data_profiling.py`: load, normalize, clean, and profile CSV/Excel data.
+- `src/data_loader.py`, `src/data_cleaning.py`, and `src/data_profiling.py`: load, normalize, clean, and profile multi-format documents (CSV, TSV, Excel, Parquet, JSON, XML, HTML, PDF, DOCX, TXT/MD).
 - `src/kpis.py` and `src/eda.py`: shared measures, trends, and grouped comparisons.
 - `src/database.py`, `src/sql_validator.py`, and `src/query_executor.py`: SQLAlchemy storage and read-only query boundary.
 - `src/ai_analyst.py`: validated optional LLM SQL generation with offline fallback and result-grounded explanations.
