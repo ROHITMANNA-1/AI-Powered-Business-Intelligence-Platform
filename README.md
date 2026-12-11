@@ -1,12 +1,13 @@
 # AI Analyst
 
-**Live App:** [Open AI Analyst on Streamlit Community Cloud](https://rohitmanna-1-ai-powered-business-intelligence-platfo-app-37hjzc.streamlit.app/)
+**Publicly Available App:** [https://rohitmanna-1-ai-powered-business-intelligence-platfo-app-37hjzc.streamlit.app/](https://rohitmanna-1-ai-powered-business-intelligence-platfo-app-37hjzc.streamlit.app/)  
+**GitHub Repository:** [ROHITMANNA-1/AI-Powered-Business-Intelligence-Platform](https://github.com/ROHITMANNA-1/AI-Powered-Business-Intelligence-Platform)
 
 AI Analyst is a dataset-adaptive business intelligence application for profiling uploaded documents and tabular data, descriptive analytics, SQL exploration, and evidence-backed reporting. It evaluates each dataset's row and column counts, field types, missing values, numeric measures, categorical dimensions, and date-like values instead of requiring a fixed sample dataset or schema.
 
 ## Current status
 
-An optional demo dataset is the [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is not loaded by default; upload your own CSV or Excel files for analysis.
+An optional demo dataset is the [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is not loaded by default; upload one or more documents (CSV, Excel, PDF, Word, JSON, Parquet, XML, HTML, TXT, Markdown) for analysis.
 
 The optional demo contains invoice number, stock code, product description, quantity, invoice date, unit price, customer ID, and country. Revenue is derived as `Quantity * UnitPrice`. That source does not contain profit, product category, shipping mode, shipping cost, or delivery date; the application reports those metrics as unavailable rather than inferring them.
 
@@ -42,7 +43,7 @@ Copy-Item .env.example .env
 streamlit run app.py
 ```
 
-Live deployment: [AI Analyst Public App](https://rohitmanna-1-ai-powered-business-intelligence-platfo-app-37hjzc.streamlit.app/). To deploy your own instance, use [Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=ROHITMANNA-1%2FAI-Powered-Business-Intelligence-Platform&branch=main&mainModule=app.py), select `main` and `app.py`, and click **Deploy**. API keys are optional and should only be provided through Streamlit secrets.
+The app is publicly available at [https://rohitmanna-1-ai-powered-business-intelligence-platfo-app-37hjzc.streamlit.app/](https://rohitmanna-1-ai-powered-business-intelligence-platfo-app-37hjzc.streamlit.app/) (repository: [ROHITMANNA-1/AI-Powered-Business-Intelligence-Platform](https://github.com/ROHITMANNA-1/AI-Powered-Business-Intelligence-Platform)). To deploy your own instance, use [Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=ROHITMANNA-1%2FAI-Powered-Business-Intelligence-Platform&branch=main&mainModule=app.py), select `main` and `app.py`, and click **Deploy**. API keys are optional and should only be provided through Streamlit secrets.
 
 ## Implemented modules
 
